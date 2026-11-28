@@ -1,0 +1,9 @@
+[
+  {
+    "id": "$tt_econ_main00",
+    "type": "script",
+    "script": "economy.lua",
+    "title": "城市经济系统扩展模组",
+    "text": "GDP 与统计指标、公司、证券、需求的模内经济模拟"
+  }
+]

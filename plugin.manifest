@@ -1,0 +1,8 @@
+{
+  "id": "$tt_econ_manifest00",
+  "version": 1,
+  "title": "城市经济系统扩展模组",
+  "text": "GDP与统计指标、公司系统、证券市场、需求系统的模内经济模拟",
+  "author": "enderafter＆DeepSeek",
+  "multiplayer": false
+}
