@@ -4,6 +4,47 @@
     "type": "script",
     "script": "economy.lua",
     "title": "城市经济系统扩展模组",
-    "text": "GDP 与统计指标、公司、证券、需求的模内经济模拟"
+    "text": "GDP 与统计指标、公司、证券、需求的模内经济模拟",
+    "TTEE": "True"
+  },
+  {
+    "id": "$tt_econ_indicators00",
+    "type": "script",
+    "script": "indicators.lua",
+    "title": "城市经济系统扩展模组 · 指标联动",
+    "text": "以 GDP 为核心的闭环引擎：联动 CPI/PCI/MED/GINI，带动 PPI/UNE/EMP",
+    "TTEE": "True"
+  },
+  {
+    "id": "$tt_econ_market00",
+    "type": "script",
+    "script": "market.lua",
+    "title": "城市经济系统扩展模组 · 市场闭环",
+    "text": "四方联动：货物价格 / 平均工资 / 消费 / 需求 / 公司转型",
+    "TTEE": "True"
+  },
+  {
+    "id": "$tt_econ_compat00",
+    "type": "script",
+    "script": "compat.lua",
+    "title": "城市经济系统扩展模组 · 兼容检测",
+    "text": "检测其他模组 manifest 的 TTEE 标签并登记兼容模组",
+    "TTEE": "True"
+  },
+  {
+    "id": "$tt_econ_help00",
+    "type": "script",
+    "script": "help.lua",
+    "title": "城市经济系统扩展模组 · 查看说明",
+    "text": "查看说明页（独立导航）",
+    "TTEE": "True"
+  },
+  {
+    "id": "$tt_econ_decisions00",
+    "type": "script",
+    "script": "decisions.lua",
+    "title": "城市经济系统扩展模组 · 公司决策",
+    "text": "公司内外部经营决策（独立模块，含随机偏移与冷却期）",
+    "TTEE": "True"
   }
 ]

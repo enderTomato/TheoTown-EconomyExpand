@@ -1,8 +1,8 @@
 {
-  "id": "$tt_econ_manifest00",
+  "id": "$manifest-798f4cfd-b1e8-4f59-bc8b-f2db6ff45356",
   "version": 1,
-  "title": "城市经济系统扩展模组",
-  "text": "GDP与统计指标、公司系统、证券市场、需求系统的模内经济模拟",
-  "author": "enderafter＆DeepSeek",
-  "multiplayer": false
+  "title": "TheoTown-EconomyExpansion",
+  "text": "Economic simulation of GDP and statistical indicators, company systems, securities markets, and demand systems Simulation",
+  "thumbnail":"EE.png",
+  "author": "enderafter"
 }

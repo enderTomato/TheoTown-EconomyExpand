@@ -1,0 +1,57 @@
+--[[
+  ============================================================
+  TTEE 兼容注册脚本模板（给第三方兼容模组使用）
+  ============================================================
+  作用：本模组（TTEE）的官方 API 无法直接读取其他模组的 manifest，
+        故兼容模组随包附带本脚本，加载时把自己的 manifest 信息与带
+        TTEE 标签的建筑登记到全游戏共享存储，供 TTEE 经济模组列出。
+
+  用法（第三方模组作者）：
+    1. 复制本文件为 ttee_register.lua，放进你的模组包。
+    2. 按下方【需修改】段落填写你自己模组的信息与建筑清单。
+    3. 在你的 main.json 里新增一个 script draft 指向 ttee_register.lua：
+       { "id": "$your_mod_ttee_reg00", "type": "script",
+         "script": "ttee_register.lua", "title": "TTEE 兼容注册" }
+    4. 你的 plugin.manifest 里加入 "TTEE": "True"；
+       建筑 JSON 里加入 "TTEE": "Farm" / "livestock" 等方向值。
+    5. 重启游戏，在 TTEE 模组「设定设置 → 兼容管理」即可看到。
+
+  注意：文件大小/坐标类信息由 TTEE 模组在扫描城市建筑时自动读取，
+        这里只需给出建筑 id 与方向（w/h/level 可留空）。
+]]
+
+local REG_KEY = 'ttEconCompat'
+
+-- ===================== 【需修改】开始 =====================
+local MOD_ID    = 'a7c3e1f4-9b2d-4c86-b5e0-6d1f8a2c4907'  -- 你的 plugin.manifest 里的 id
+local MOD_TITLE = '农业与养殖工业建筑包'
+local MOD_TEXT  = '大棚与牲畜养殖厂房各 3 个工业等级，共 6 栋建筑。'
+local MOD_AUTHOR= 'Yuanbao'
+local MOD_VER   = 1
+local COVER_ID  = 'yuanbao_greenhouse_lv3'  -- 用作封面的建筑 id（会取其预览帧）
+
+-- 带 TTEE 标签的建筑：id = 建筑 JSON 里的 id；ttee = 方向（Farm/livestock/...）
+local BUILDINGS = {
+  { id='yuanbao_greenhouse_lv1', ttee='Farm' },
+  { id='yuanbao_greenhouse_lv2', ttee='Farm' },
+  { id='yuanbao_greenhouse_lv3', ttee='Farm' },
+  { id='yuanbao_livestock_lv1',  ttee='livestock' },
+  { id='yuanbao_livestock_lv2',  ttee='livestock' },
+  { id='yuanbao_livestock_lv3',  ttee='livestock' },
+}
+-- ===================== 【需修改】结束 =====================
+
+local function register()
+  if not (TheoTown and TheoTown.getFileStorage) then return end
+  local ok, fs = pcall(TheoTown.getFileStorage)
+  if not ok or type(fs) ~= 'table' then return end
+  if type(fs[REG_KEY]) ~= 'table' then fs[REG_KEY] = {} end
+  fs[REG_KEY][MOD_ID] = {
+    id=MOD_ID, title=MOD_TITLE, text=MOD_TEXT, author=MOD_AUTHOR,
+    version=MOD_VER, coverDraftId=COVER_ID, buildings=BUILDINGS,
+  }
+end
+
+-- 顶层执行 + init 双保险：脚本一加载即登记
+register()
+function script:init() register() end
